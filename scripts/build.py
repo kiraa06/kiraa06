@@ -4,15 +4,15 @@
     python scripts/build.py            # every panel
     python scripts/build.py --static   # skip the panels that need the GitHub API
 
-The header, about, stack and divider panels come from the data in this file.
+The header, about, stack, divider, outro and link panels come from the data in this file.
 The GitHub stats and project cards read the GitHub API, and a scheduled
 workflow rebuilds them so the numbers stay current.
 
-Each panel is one SVG that carries both themes and picks one with a
-prefers-color-scheme media query, so it works inside links (GitHub breaks a
-<picture> that sits inside <a>). All text is drawn as glyph outlines (HarfBuzz
-shaping, fontTools outlines), so nothing depends on a font loading.
-Fonts: Syne, Manrope and JetBrains Mono, all SIL OFL 1.1 (fonts/OFL.txt).
+Style: monochrome noir with a single typeface, Geist Mono 300/400/500
+(SIL OFL 1.1, fonts/OFL.txt). The panels stay black in both GitHub themes.
+All text is drawn as glyph outlines (HarfBuzz shaping, fontTools outlines),
+so nothing depends on a font loading inside an <img>.
+Brand icons come from Simple Icons, CC0 (icons/SOURCE.txt).
 """
 from __future__ import annotations
 
@@ -42,62 +42,73 @@ USER = "kiraa06"
 W = 900  # panel width in SVG units; GitHub scales it to the README column
 PAD = 40
 
-# light is the default; dark comes from the media query
-THEMES = {
-    "light": {
-        "bg": "#FBF6EE", "ink": "#1F1A2E", "muted": "#5F596F", "faint": "#ABA49C",
-        "rule": "#E4DBCB", "accent": "#CF5A2E", "facade": "#F4ECDF", "window": "#E8DFCF",
-        "lit": "#CF5A2E", "zero": "#E8DFCF", "tile": "#F1E9DC", "mast": "#ABA49C",
-    },
-    "dark": {
-        "bg": "#0B0A12", "ink": "#F8F3EA", "muted": "#A7A1B3", "faint": "#5E5870",
-        "rule": "#272333", "accent": "#FF9A6B", "facade": "#100E18", "window": "#1C1927",
-        "lit": "#FFB585", "zero": "#24202F", "tile": "#171521", "mast": "#272333",
-    },
+NOIR = {
+    "bg": "#0A0A0A",      # panel
+    "ink": "#EDEDED",     # names, numbers, headlines
+    "hi": "#FFFFFF",      # cursor, on-call window, beacon
+    "muted": "#8E8E8E",   # body text, labels
+    "faint": "#525252",   # comments, secondary bars
+    "rule": "#1F1F1F",    # hairlines
+    "edge": "#2B2B2B",    # panel frame, building outline
+    "facade": "#0E0E0E",
+    "window": "#161616",
+    "lit": "#CFCFCF",
+    "zero": "#1A1A1A",    # empty weeks
+    "icon": "#B4B4B4",
 }
 
 # ---------------------------------------------------------------- content
 
-HEADER_TAG = "DEVOPS ENGINEER · BANGALORE"
+HEADER_TAG = "// devops engineer · bangalore"
+HEADER_NAME = "kiran p jose"
 HEADER_LINES = [
     "Professional on-call survivor. Amateur maker of gentle software.",
     "Firmly believes every dashboard should come with a Monet.",
 ]
-HEADER_FOOT = "TEA · LOSSLESS AUDIO · WEEKEND RIDES"
+HEADER_FOOT = "tea · lossless audio · weekend rides"
 
 # label, headline, line. All of it is on kiraa.life or in the GitHub bio.
 ABOUT = [
-    ("BY DAY", "On call.",
+    ("by day", "on call.",
      "DevOps in Bangalore. I keep AWS and Kubernetes running, and I pick up when they don't."),
-    ("AFTER HOURS", "Gentle software.",
+    ("after hours", "gentle software.",
      "Small tools for the way I work. Most of them end up talking to Claude."),
-    ("OFF THE CLOCK", "Tea, mostly.",
+    ("off the clock", "tea, mostly.",
      "Portable audio and lossless files. Weekends are a ride on the CB350 and somewhere new to eat."),
 ]
 
 STACK = [
-    ("CLOUD & PLATFORM", ["aws", "gcp", "azure", "kubernetes", "docker", "terraform", "ansible", "linux", "nginx"]),
-    ("DELIVERY & OBSERVABILITY", ["jenkins", "githubactions", "git", "prometheus", "grafana"]),
-    ("CODE & DATA", ["py", "go", "swift", "ts", "react", "nextjs", "fastapi", "bash", "postgres", "kafka", "sqlite"]),
+    ("cloud & platform", ["amazonwebservices", "googlecloud", "microsoftazure", "kubernetes", "docker",
+                          "terraform", "ansible", "linux", "nginx"]),
+    ("delivery & observability", ["jenkins", "githubactions", "git", "prometheus", "grafana"]),
+    ("code & data", ["python", "go", "swift", "typescript", "react", "nextdotjs", "fastapi", "gnubash",
+                     "postgresql", "apachekafka", "sqlite"]),
 ]
 
 # repo, label, one line. Stars, language and license come from the API.
 PROJECTS = [
-    ("daybreak", "BROWSER EXTENSION",
+    ("daybreak", "browser extension",
      "A calm morning brief on your new tab, written overnight from your mail, calendar, tickets and Slack."),
-    ("sup-mem", "MEMORY FOR CODING AGENTS",
+    ("sup-mem", "memory for coding agents",
      "Memory for Claude Code, Codex and Gemini CLI that checks whether each memory actually helped."),
-    ("keymaster", "MCP CREDENTIAL VAULT",
+    ("keymaster", "mcp credential vault",
      "A local, encrypted vault with an MCP server. Your agent logs in by itself, and your passwords never touch the chat."),
-    ("rwnd", "TERMINAL UI",
-     "Pick up where you left off in Claude Code, Codex or Grok. A fast session picker with real titles, grouped by repo."),
-    ("pointFlac", "iOS APP",
-     "Hi-res FLAC for iPhone on a glass turntable. It only says Hi-Res when Hi-Res is what actually leaves the phone."),
-    ("hermes-pin-agents", "AGENT PLUGIN",
-     "Pin a Hermes chat and it becomes an agent with its own chat. Agents can @mention each other and hand work off."),
+    ("rwnd", "terminal ui",
+     "Pick up where you left off in Claude Code, Codex or Grok. A fast session picker with real titles."),
+    ("pointFlac", "ios app",
+     "Hi-res FLAC for iPhone on a glass turntable. It only says Hi-Res when Hi-Res is what leaves the phone."),
+    ("hermes-pin-agents", "agent plugin",
+     "Pin a Hermes chat and it becomes an agent with its own chat. Agents can @mention each other."),
 ]
 
-DIVIDERS = {"built": ("BUILT FOR MYSELF", "OPEN SOURCE")}
+DIVIDERS = {"built": ("// built for myself", "open source")}
+
+OUTRO_LINES = [
+    "If you want to talk about Kubernetes, cloud bills,",
+    "lossless audio or a good place to eat, say hi.",
+]
+# file name, label. The README links each button.
+LINKS = [("link-site", "kiraa.life"), ("link-linkedin", "linkedin"), ("link-email", "email")]
 
 # ---------------------------------------------------------------- type
 
@@ -123,7 +134,7 @@ class Font:
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
-        hb.shape(self.font, buf, {"kern": True, "liga": True, "lnum": True})
+        hb.shape(self.font, buf, {"kern": True, "liga": False, "calt": False})
         out = []
         for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
             if info.codepoint == 0:
@@ -144,13 +155,9 @@ class Font:
         return self._d[gid]
 
 
-SYNE7 = Font("Syne-700.ttf", "s7")
-SYNE8 = Font("Syne-800.ttf", "s8")
-MAN4 = Font("Manrope-400.ttf", "m4")
-MAN6 = Font("Manrope-600.ttf", "m6")
-MAN5 = Font("Manrope-500.ttf", "m5")
-MONO4 = Font("JetBrainsMono-400.ttf", "j4")
-MONO5 = Font("JetBrainsMono-500.ttf", "j5")
+LIGHT = Font("GeistMono-300.ttf", "l")
+REG = Font("GeistMono-400.ttf", "r")
+MED = Font("GeistMono-500.ttf", "m")
 
 
 def wrap(font: Font, text: str, size: float, maxw: float) -> list[str]:
@@ -171,7 +178,7 @@ def wrap(font: Font, text: str, size: float, maxw: float) -> list[str]:
 
 
 class Canvas:
-    """One SVG, both themes. Colors are token names that become CSS classes."""
+    """One SVG. Colors are NOIR token names that become CSS classes."""
 
     def __init__(self, w: float, h: float, label: str):
         self.w, self.h, self.label = w, h, label
@@ -182,8 +189,9 @@ class Canvas:
     def add(self, s: str) -> None:
         self.body.append(s)
 
-    def rect(self, x, y, w, h, tok, extra="") -> None:
-        self.add(f'<rect x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}" class="f-{tok}"{extra}/>')
+    def rect(self, x, y, w, h, tok, extra="", stroke=None) -> None:
+        cls = f"f-{tok}" + (f" s-{stroke}" if stroke else "")
+        self.add(f'<rect x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}" class="{cls}"{extra}/>')
 
     def line(self, x1, y1, x2, y2, tok, sw=1.0) -> None:
         self.add(f'<line x1="{num(x1)}" y1="{num(y1)}" x2="{num(x2)}" y2="{num(y2)}" '
@@ -202,30 +210,36 @@ class Canvas:
             if d:
                 gidk = f"{font.key}{gid}"
                 self.defs.setdefault(gidk, f'<path id="{gidk}" d="{d}"/>')
-                uses.append(f'<use href="#{gidk}" transform="matrix({k:.5g} 0 0 {-k:.5g} {num(cx + xo * k)} {num(y - yo * k)})"/>')
+                uses.append(f'<use href="#{gidk}" transform="matrix({k:.5g} 0 0 {-k:.5g} '
+                            f'{num(cx + xo * k)} {num(y - yo * k)})"/>')
             cx += adv * k + track * size
         self.add(f'<g class="f-{tok}">{"".join(uses)}</g>')
         return w
 
-    def frame(self) -> None:
-        self.rect(0.5, 0.5, self.w - 1, self.h - 1, "bg", ' stroke-width="1"')
-        self.body[-1] = self.body[-1].replace('class="f-bg"', 'class="f-bg s-rule"')
+    def frame(self, grain=0.06) -> None:
+        self.add(f'<rect x=".5" y=".5" width="{num(self.w - 1)}" height="{num(self.h - 1)}" '
+                 f'class="f-bg s-edge" stroke-width="1"/>')
+        if grain:
+            self.grain(grain)
+
+    def grain(self, opacity) -> None:
+        """Film grain on the background, under everything drawn after it."""
+        self.defs["grain"] = ('<filter id="grain" x="0" y="0" width="100%" height="100%">'
+                              '<feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>'
+                              '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.45"/></filter>')
+        self.add(f'<rect x="1" y="1" width="{num(self.w - 2)}" height="{num(self.h - 2)}" '
+                 f'filter="url(#grain)" opacity="{opacity}"/>')
 
     def eyebrow(self, x, y, text, right=None) -> None:
-        self.line(x, y - 4, x + 22, y - 4, "accent", 1.5)
-        self.text(MONO5, text, x + 34, y, 11.5, "accent", track=0.16)
+        self.text(REG, text, x, y, 12, "muted", track=0.02)
         if right:
-            self.text(MONO4, right, self.w - PAD, y, 11.5, "muted", track=0.16, anchor="end")
+            self.text(REG, right, self.w - PAD, y, 12, "faint", track=0.02, anchor="end")
 
     def svg(self) -> str:
-        def rules(t):
-            return "".join(f".f-{k}{{fill:{v}}}.s-{k}{{stroke:{v}}}" for k, v in t.items())
-        css = (rules(THEMES["light"]) + ".dk{display:none}"
-               + "@media (prefers-color-scheme:dark){" + rules(THEMES["dark"])
-               + ".dk{display:inline}.lt{display:none}}" + "".join(self.css))
+        css = "".join(f".f-{k}{{fill:{v}}}.s-{k}{{stroke:{v}}}" for k, v in NOIR.items())
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{num(self.w)}" height="{num(self.h)}" '
                 f'viewBox="0 0 {num(self.w)} {num(self.h)}" role="img" aria-label="{escape(self.label)}">'
-                f'<title>{escape(self.label)}</title><style>{css}</style>'
+                f'<title>{escape(self.label)}</title><style>{css}{"".join(self.css)}</style>'
                 f'<defs>{"".join(self.defs.values())}</defs>{"".join(self.body)}</svg>\n')
 
 
@@ -238,45 +252,51 @@ def save(name: str, c: Canvas) -> None:
 
 
 def header() -> Canvas:
-    c = Canvas(W, 290, "Kiran P Jose. DevOps engineer in Bangalore. " + " ".join(HEADER_LINES))
+    c = Canvas(W, 300, f"{HEADER_NAME}. DevOps engineer in Bangalore. " + " ".join(HEADER_LINES))
     c.frame()
-    c.eyebrow(PAD, 64, HEADER_TAG)
-    c.text(SYNE8, "Kiran P Jose", PAD - 3, 146, 66, "ink", track=-0.02)
+    c.eyebrow(PAD, 62, HEADER_TAG)
+    size, base = 66, 152
+    nw = c.text(MED, HEADER_NAME, PAD - 3, base, size, "ink", track=-0.045)
+    # a block cursor after the name
+    c.css.append("@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}"
+                 ".cursor{animation:blink 1.15s steps(1) infinite}"
+                 "@media (prefers-reduced-motion:reduce){.cursor{animation:none}}")
+    c.add(f'<rect class="cursor f-hi" x="{num(PAD - 3 + nw + 12)}" y="{num(base - size * 0.72)}" '
+          f'width="{num(size * 0.36)}" height="{num(size * 0.76)}"/>')
     for i, line in enumerate(HEADER_LINES):
-        c.text(MAN5, line, PAD, 190 + i * 27, 18.5, "muted")
-    c.line(PAD, 238.5, W - PAD, 238.5, "rule")
-    c.text(MONO4, HEADER_FOOT, PAD, 267, 11, "muted", track=0.14)
-    c.text(MONO5, "KIRAA.LIFE ↗", W - PAD, 267, 11, "accent", track=0.14, anchor="end")
-    building(c, x=W - PAD - 168, base=238)
+        c.text(LIGHT, line, PAD, 198 + i * 25, 15.5, "muted")
+    c.line(PAD, 256.5, W - PAD, 256.5, "rule")
+    c.text(REG, HEADER_FOOT, PAD, 283, 11.5, "faint", track=0.02)
+    c.text(REG, "kiraa.life ↗", W - PAD, 283, 11.5, "ink", track=0.02, anchor="end")
+    building(c, x=W - PAD - 160, base=256)
     return c
 
 
 def building(c: Canvas, x: float, base: float) -> None:
-    """A small facade at night standing on the header rule. One window is on call."""
-    w, h, cols, rows = 168, 178, 5, 7
-    ww, wh, gx, gy = 18, 13, 14, 10
+    """Bangalore at night, in black and white. One window is on call."""
+    w, h, cols, rows = 160, 186, 5, 8
+    ww, wh, gx, gy = 16, 11, 13, 9
     top = base - h
     ox = x + (w - (cols * ww + (cols - 1) * gx)) / 2
-    oy = top + 18
-    lit = {(0, 1), (3, 0), (1, 3), (4, 4), (2, 5), (0, 6), (3, 6)}
+    oy = top + 16
+    lit = {(0, 1), (3, 0), (1, 3), (4, 4), (2, 6), (0, 7), (3, 7)}
     oncall = (2, 2)
     c.defs["glow"] = ('<filter id="glow" x="-150%" y="-150%" width="400%" height="400%">'
-                      '<feGaussianBlur stdDeviation="7"/></filter>')
+                      '<feGaussianBlur stdDeviation="6"/></filter>')
     c.css.append(
-        "@keyframes beacon{0%,100%{opacity:.25}50%{opacity:1}}"
+        "@keyframes beacon{0%,100%{opacity:.2}50%{opacity:1}}"
         "@keyframes oncall{0%,34%{opacity:0}40%,88%{opacity:1}94%,100%{opacity:0}}"
         ".beacon{animation:beacon 2.6s ease-in-out infinite}"
         ".oncall{animation:oncall 14s ease-in-out infinite}"
         "@media (prefers-reduced-motion:reduce){.beacon,.oncall{animation:none;opacity:1}}"
     )
-    mx = x + w - 34
-    c.line(mx, top, mx, top - 22, "mast", 1.5)
-    c.add(f'<circle class="beacon f-accent" cx="{num(mx)}" cy="{num(top - 24)}" r="2.6"/>')
-    c.rect(x, top, w, h, "facade")
-    c.body[-1] = c.body[-1].replace('class="f-facade"', 'class="f-facade s-mast"')
+    mx = x + w - 30
+    c.line(mx, top, mx, top - 22, "edge", 1.5)
+    c.add(f'<circle class="beacon f-hi" cx="{num(mx)}" cy="{num(top - 24)}" r="2.4"/>')
+    c.rect(x, top, w, h, "facade", stroke="edge")
 
     def glow(wx, wy, op):
-        return (f'<rect class="dk f-lit" x="{num(wx - 3)}" y="{num(wy - 3)}" width="{ww + 6}" height="{wh + 6}" '
+        return (f'<rect class="f-hi" x="{num(wx - 3)}" y="{num(wy - 3)}" width="{ww + 6}" height="{wh + 6}" '
                 f'opacity="{op}" filter="url(#glow)"/>')
 
     for r in range(rows):
@@ -284,85 +304,96 @@ def building(c: Canvas, x: float, base: float) -> None:
             wx, wy = ox + col * (ww + gx), oy + r * (wh + gy)
             if (col, r) == oncall:
                 c.rect(wx, wy, ww, wh, "window")
-                c.add(f'<g class="oncall">{glow(wx, wy, .55)}<rect x="{num(wx)}" y="{num(wy)}" '
-                      f'width="{ww}" height="{wh}" class="f-lit"/></g>')
+                c.add(f'<g class="oncall">{glow(wx, wy, .45)}<rect x="{num(wx)}" y="{num(wy)}" '
+                      f'width="{ww}" height="{wh}" class="f-hi"/></g>')
             elif (col, r) in lit:
-                c.add(glow(wx, wy, .35))
-                c.rect(wx, wy, ww, wh, "lit", ' opacity=".88"')
+                c.add(glow(wx, wy, .18))
+                c.rect(wx, wy, ww, wh, "lit", ' opacity=".8"')
             else:
                 c.rect(wx, wy, ww, wh, "window")
 
 
 def about() -> Canvas:
-    top, ch = 84, 168
-    h = top + ch + 22
+    top = 88
+    cw = (W - 2 * PAD) / 3
+    bodies = [wrap(LIGHT, line, 13.5, cw - (24 if i else 0) - 22) for i, (_, _, line) in enumerate(ABOUT)]
+    nlines = max(len(b) for b in bodies)
+    ch = 108 + nlines * 21
+    h = top + ch + 26
     label = " ".join(f"{lab.title()}: {head} {line}" for lab, head, line in ABOUT)
     c = Canvas(W, h, label)
     c.frame()
-    c.eyebrow(PAD, 58, "ABOUT", "HI, I'M KIRAN")
-    cw = (W - 2 * PAD) / 3
+    c.eyebrow(PAD, 58, "// about", "whoami")
     c.line(PAD, top + 0.5, W - PAD, top + 0.5, "rule")
     c.line(PAD, top + ch + 0.5, W - PAD, top + ch + 0.5, "rule")
     for k in (1, 2):
         c.line(PAD + k * cw + 0.5, top, PAD + k * cw + 0.5, top + ch, "rule")
-    for i, (lab, head, line) in enumerate(ABOUT):
-        x0 = PAD + i * cw
-        ix = x0 + (0 if i == 0 else 24)
-        maxw = cw - (24 if i else 0) - 20
-        c.text(MONO5, lab, ix, top + 34, 11, "accent", track=0.16)
-        c.text(SYNE7, head, ix - 1, top + 74, 25, "ink", track=-0.01)
-        for j, ln in enumerate(wrap(MAN4, line, 14, maxw)[:3]):
-            c.text(MAN4, ln, ix, top + 104 + j * 20, 14, "muted")
+    for i, (lab, head, _) in enumerate(ABOUT):
+        ix = PAD + i * cw + (0 if i == 0 else 24)
+        c.text(REG, f"// {lab}", ix, top + 36, 11.5, "faint", track=0.02)
+        c.text(MED, head, ix - 1, top + 76, 23, "ink", track=-0.03)
+        for j, ln in enumerate(bodies[i]):
+            c.text(LIGHT, ln, ix, top + 108 + j * 21, 13.5, "muted")
     return c
 
 
-def icon(name: str, theme: str, x: float, y: float, size: float) -> str:
-    raw = (HERE / "icons" / f"{name}-{theme}.svg").read_text()
-    m = re.search(r'<g transform="translate\(0, 0\)">\s*(<svg.*</svg>)\s*</g>', raw, re.S)
-    inner = m.group(1) if m else raw
-    # skillicons' plain tile takes the panel's tile color; brand-colored tiles keep theirs
-    inner = re.sub(r'<rect width="256" height="256" fill="#(?:242938|F4F2ED)" rx="60"\s*/>',
-                   '<rect width="256" height="256" class="f-tile" rx="40"/>', inner, count=1, flags=re.I)
-    inner = inner.replace('rx="60"', 'rx="40"')
-    for i in set(re.findall(r'id="([^"]+)"', inner)):
-        nid = f"{name}-{theme}-{i}"
-        inner = (inner.replace(f'id="{i}"', f'id="{nid}"').replace(f"url(#{i})", f"url(#{nid})")
-                 .replace(f'href="#{i}"', f'href="#{nid}"'))
-    inner = inner.replace('width="256" height="256"', f'width="{num(size)}" height="{num(size)}"', 1)
-    return inner.replace("<svg ", f'<svg x="{num(x)}" y="{num(y)}" ', 1)
+def icon_title(slug: str) -> str:
+    return re.search(r"<title>(.*?)</title>", (HERE / "icons" / f"{slug}.svg").read_text()).group(1)
+
+
+def icon(slug: str, x: float, y: float, size: float) -> str:
+    raw = (HERE / "icons" / f"{slug}.svg").read_text()
+    d = re.search(r'<path d="([^"]+)"', raw).group(1)
+    return (f'<path class="f-icon" transform="translate({num(x)} {num(y)}) scale({size / 24:.5g})" d="{d}">'
+            f'<title>{escape(icon_title(slug))}</title></path>')
 
 
 def stack() -> Canvas:
-    top, rh = 86, 66
-    h = top + len(STACK) * rh + 26
-    label = "Stack. " + " ".join(f"{lab.title()}: {', '.join(ids)}." for lab, ids in STACK)
+    top, rh = 88, 64
+    h = top + len(STACK) * rh + 28
+    label = "Stack. " + " ".join(f"{lab}: {', '.join(icon_title(s) for s in ids)}." for lab, ids in STACK)
     c = Canvas(W, h, label)
     c.frame()
-    c.eyebrow(PAD, 58, "STACK", "WHAT I USE EVERY WEEK")
-    size, gap, ix = 40, 14, 284
-    light, dark = [], []
+    c.eyebrow(PAD, 58, "// stack", "what i use every week")
+    size, step, ix = 24, 50, 300
     for r, (lab, ids) in enumerate(STACK):
         y0 = top + r * rh
         c.line(PAD, y0 + 0.5, W - PAD, y0 + 0.5, "rule")
-        c.text(MONO5, lab, PAD, y0 + rh / 2 + 4, 11, "muted", track=0.14)
-        for k, name in enumerate(ids):
-            x, y = ix + k * (size + gap), y0 + (rh - size) / 2
-            light.append(icon(name, "light", x, y, size))
-            dark.append(icon(name, "dark", x, y, size))
-    c.add(f'<g class="lt">{"".join(light)}</g><g class="dk">{"".join(dark)}</g>')
+        c.text(REG, lab, PAD, y0 + rh / 2 + 4, 12, "muted", track=0.02)
+        for k, slug in enumerate(ids):
+            c.add(icon(slug, ix + k * step, y0 + (rh - size) / 2, size))
     c.line(PAD, top + len(STACK) * rh + 0.5, W - PAD, top + len(STACK) * rh + 0.5, "rule")
     return c
 
 
 def divider(key: str) -> Canvas:
     left, right = DIVIDERS[key]
-    c = Canvas(W, 44, left.title())
+    c = Canvas(W, 44, left.strip("/ "))
     y = 27
-    c.line(0, y - 4, 22, y - 4, "accent", 1.5)
-    lw = c.text(MONO5, left, 34, y, 11.5, "accent", track=0.16)
-    rw = MONO4.width(right, 11.5, 0.16)
-    c.line(34 + lw + 16, y - 4, W - rw - 16, y - 4, "rule")
-    c.text(MONO4, right, W, y, 11.5, "muted", track=0.16, anchor="end")
+    lw = c.text(REG, left, 0, y, 12, "muted", track=0.02)
+    rw = REG.width(right, 12, 0.02)
+    c.line(lw + 16, y - 4.5, W - rw - 16, y - 4.5, "edge")
+    c.text(REG, right, W, y, 12, "faint", track=0.02, anchor="end")
+    return c
+
+
+def outro() -> Canvas:
+    h = 88 + 25 * len(OUTRO_LINES) + 22
+    c = Canvas(W, h, " ".join(OUTRO_LINES))
+    c.frame()
+    c.eyebrow(PAD, 58, "// say hi", "bangalore · ist")
+    for i, line in enumerate(OUTRO_LINES):
+        c.text(LIGHT, line, PAD, 100 + i * 25, 15.5, "muted")
+    return c
+
+
+def button(label: str) -> Canvas:
+    size, padx, h = 13, 20, 44
+    text = f"{label} ↗"
+    w = REG.width(text, size, 0.02) + 2 * padx
+    c = Canvas(round(w), h, label)
+    c.frame(grain=0)
+    c.text(REG, text, padx, h / 2 + 4.5, size, "ink", track=0.02)
     return c
 
 
@@ -424,78 +455,77 @@ def stats(user: dict) -> Canvas:
     by_repo = by_repo[:5]
 
     figures = [
-        (f"{cal['totalContributions']:,}", "CONTRIBUTIONS"),
-        (f"{cc['totalCommitContributions']:,}", "COMMITS"),
-        (f"{cc['totalPullRequestContributions']:,}", "PULL REQUESTS"),
-        (f"{cc['totalRepositoryContributions']:,}", "NEW REPOS"),
+        (f"{cal['totalContributions']:,}", "contributions"),
+        (f"{cc['totalCommitContributions']:,}", "commits"),
+        (f"{cc['totalPullRequestContributions']:,}", "pull requests"),
+        (f"{cc['totalRepositoryContributions']:,}", "new repos"),
     ]
-    label = ("On GitHub, last 12 months: " + ", ".join(f"{v} {k.lower()}" for v, k in figures)
+    label = ("On GitHub, last 12 months: " + ", ".join(f"{v} {k}" for v, k in figures)
              + ". Commits by repo: " + ", ".join(f"{n} {v}" for n, v in by_repo) + ".")
-    rows_h = 22 * len(by_repo)
-    h = max(334, 226 + rows_h + 30)
+    h = max(338, 232 + 22 * len(by_repo) + 30)
     c = Canvas(W, h, label)
     c.frame()
-    c.eyebrow(PAD, 58, "ON GITHUB · LAST 12 MONTHS", f"{active} ACTIVE DAYS")
+    c.eyebrow(PAD, 58, "// on github · last 12 months", f"{active} active days")
     colw = (W - 2 * PAD) / 4
     for i, (v, k) in enumerate(figures):
         x = PAD + i * colw
-        c.text(SYNE8, v, x - 1, 124, 46, "ink", track=-0.02)
-        c.text(MONO5, k, x, 150, 10.5, "muted", track=0.16)
-    c.line(PAD, 180.5, W - PAD, 180.5, "rule")
+        c.text(MED, v, x - 2, 126, 46, "ink", track=-0.05)
+        c.text(REG, k, x, 152, 11.5, "muted", track=0.02)
+    c.line(PAD, 182.5, W - PAD, 182.5, "rule")
 
     # weekly bars
-    c.text(MONO5, "WEEKLY, LAST 26 WEEKS", PAD, 212, 10.5, "muted", track=0.16)
+    c.text(REG, "weekly, last 26 weeks", PAD, 214, 11.5, "muted", track=0.02)
     bx, bw, area, gap = PAD, 400, 70, 4
     barw = (bw - gap * (len(recent) - 1)) / len(recent)
     peak = max(recent) or 1
-    base = 304
+    base = 308
     for i, v in enumerate(recent):
         x = bx + i * (barw + gap)
         if v:
             hh = max(3, area * (v / peak) ** 0.6)  # soften spikes so quiet weeks still read
-            c.rect(x, base - hh, barw, hh, "accent")
+            c.rect(x, base - hh, barw, hh, "ink" if v == peak else "muted")
         else:
             c.rect(x, base - 2, barw, 2, "zero")
-    c.text(MONO4, f"PEAK {peak}", bx + bw, 212, 10.5, "faint", track=0.12, anchor="end")
+    c.text(REG, f"peak {peak}", bx + bw, 214, 11.5, "faint", track=0.02, anchor="end")
 
     # commits by repo
     lx = 488
     rw = W - PAD - lx
-    c.text(MONO5, "COMMITS BY REPO", lx, 212, 10.5, "muted", track=0.16)
+    c.text(REG, "commits by repo", lx, 214, 11.5, "muted", track=0.02)
     top_v = by_repo[0][1] if by_repo else 1
     namew = 150
     for i, (n, v) in enumerate(by_repo):
-        y = 238 + i * 22
-        c.text(MAN6, n, lx, y + 4, 13, "ink")
+        y = 242 + i * 22
+        c.text(REG, n, lx, y + 4, 12.5, "ink" if i == 0 else "muted")
         bar = (rw - namew - 44) * v / top_v
-        c.rect(lx + namew, y - 5, max(bar, 2), 8, "accent" if i == 0 else "muted",
-               '' if i == 0 else ' opacity=".55"')
-        c.text(MONO4, f"{v}", W - PAD, y + 4, 11, "muted", anchor="end")
+        c.rect(lx + namew, y - 4, max(bar, 2), 6, "ink" if i == 0 else "faint")
+        c.text(REG, f"{v}", W - PAD, y + 4, 11.5, "muted", anchor="end")
     return c
 
 
 def card(repo: dict, label: str, desc: str) -> Canvas:
-    cw, ch = 441, 196
+    cw = 441
     name = repo["name"]
+    lines = wrap(LIGHT, desc, 13, cw - 48)
+    if len(lines) > 3:
+        raise SystemExit(f"{name}: description wraps to {len(lines)} lines, keep it to 3")
+    ch = 212
     c = Canvas(cw, ch, f"{name}: {desc}")
     c.frame()
-    c.text(MONO5, label, 24, 40, 10.5, "accent", track=0.16)
-    c.text(SYNE7, name, 23, 80, 27, "ink", track=-0.01)
-    lines = wrap(MAN4, desc, 14, cw - 48)
-    if len(lines) > 2:
-        raise SystemExit(f"{name}: description wraps to {len(lines)} lines, keep it to 2")
+    c.text(REG, f"// {label}", 24, 40, 11.5, "faint", track=0.02)
+    c.text(MED, name, 23, 78, 25, "ink", track=-0.04)
     for j, line in enumerate(lines):
-        c.text(MAN4, line, 24, 110 + j * 20.5, 14, "muted")
+        c.text(LIGHT, line, 24, 108 + j * 19.5, 13, "muted")
     c.line(24, ch - 44.5, cw - 24, ch - 44.5, "rule")
-    bits = [(repo.get("primaryLanguage") or {}).get("name", "").upper()]
+    bits = [(repo.get("primaryLanguage") or {}).get("name", "").lower()]
     stars = repo["stargazerCount"]
     if stars:
-        bits.append(f"{stars} STAR{'S' if stars != 1 else ''}")
+        bits.append(f"{stars} star{'s' if stars != 1 else ''}")
     spdx = (repo.get("licenseInfo") or {}).get("spdxId")
     if spdx and spdx != "NOASSERTION":
-        bits.append(spdx)
-    c.text(MONO4, "  ·  ".join(b for b in bits if b), 24, ch - 18, 10.5, "muted", track=0.14)
-    c.text(MONO5, "↗", cw - 24, ch - 18, 13, "accent", anchor="end")
+        bits.append(spdx.lower())
+    c.text(REG, "  ·  ".join(b for b in bits if b), 24, ch - 18, 11.5, "muted", track=0.02)
+    c.text(REG, "↗", cw - 24, ch - 18, 13, "ink", anchor="end")
     return c
 
 
@@ -511,6 +541,9 @@ def main() -> None:
     save("stack", stack())
     for key in DIVIDERS:
         save(f"divider-{key}", divider(key))
+    save("outro", outro())
+    for name, label in LINKS:
+        save(name, button(label))
     if args.static:
         return
     user = fetch()
